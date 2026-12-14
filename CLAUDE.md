@@ -30,6 +30,9 @@ Inside `src/sounding.html`:
   key. New UI text needs an English entry in `EN` too.
 - User text that goes into `innerHTML` must pass through `esc()`.
 - PDF.js is always called with `isEvalSupported:false`. Keep it.
+- The program's own sample tanks have `ex:true`. `exNames()` switches their
+  "(örnek)"/"(sample)" suffix with the UI language. Never rename a tank
+  without `ex`: those are the user's real tanks.
 
 ## Workflow
 
@@ -81,6 +84,3 @@ The build is reproducible: the same source gives byte-identical `docs/`.
   `loadLib` and `libText`, so a changed CDN file is refused.
 - Use `esc(t.mtype)` in the templates. Today it is safe only because
   `norm()` forces it to `ULLAGE` or `SOUNDING`.
-- On narrow screens the tabs wrap to a second line. Fix the tab bar layout.
-- In the English UI, sample tank names should end in "(sample)" instead of
-  "(örnek)". Then retake assets/screenshot-en.png.

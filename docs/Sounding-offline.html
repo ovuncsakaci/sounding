@@ -27,7 +27,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .top nav{display:flex;gap:4px;flex:1;align-items:center}
 .top nav a{color:#8fb3c1;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 14px;line-height:1;border-radius:999px;font-weight:500;white-space:nowrap;text-box:trim-both cap alphabetic}
 .top .act{margin-left:auto}
-@media(max-width:640px){.top .wrap{gap:8px 10px}.brand span{display:none}.top nav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none}.top nav a{flex:1 0 auto;padding:0 12px;height:38px;font-size:15px}.top .act .btn{padding:0 12px}}
+/* Below 1120px one row no longer fits: tabs move to their own full-width row */
+@media(max-width:1120px){.top nav{order:3;flex:1 1 100%}.top nav a{flex:1 1 auto}}
+@media(max-width:640px){.top .wrap{gap:8px 10px}.brand span{display:none}.top nav{overflow-x:auto;scrollbar-width:none}.top nav a{padding:0 8px;height:38px;font-size:15px}.top .act .btn{padding:0 12px}}
+@media(max-width:420px){.top nav{gap:2px}.top nav a{padding:0 4px;font-size:14px}}
+/* Excel and PDF show an icon instead of text on the narrowest screens */
+.top .btn .bi{display:none;vertical-align:middle}
+@media(max-width:380px){.top .btn .bi{display:inline-block}.top .btn .bl{display:none}.top .act .btn{min-width:44px;padding:0!important}.top .shipsel{max-width:96px}}
+@media(max-width:340px){.top nav a{font-size:13px}}
 .top nav a.on{background:#0f3a4b;color:#fff}
 .top .act{display:flex;gap:8px}
 .top .btn{background:transparent;color:#fff;border-color:#2b5d70}
@@ -45,7 +52,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <a class="brand" href="#olcum"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="3" width="20" height="22" rx="4" fill="none" stroke="#e6f4f9" stroke-width="2"/><path d="M5 15c3-2 6 2 9 0s6-2 9 0v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" fill="#ff2e7e"/><path d="M14 3v8" stroke="#e6f4f9" stroke-width="2"/></svg><span>Sounding</span></a>
 <select id="ship" class="shipsel" aria-label="Gemi" data-tl="Gemi"></select>
 <nav><a href="#olcum" data-v="olcum" data-t="Ölçüm">Ölçüm</a><a href="#raporlar" data-v="raporlar" data-t="Raporlar">Raporlar</a><a href="#bunker" data-v="bunker" data-t="Bunker">Bunker</a><a href="#tablolar" data-v="tablolar" data-t="Tank tabloları">Tank tabloları</a></nav>
-<div class="act"><button class="btn lang" id="lang" aria-label="Language">EN</button><button class="btn" id="bx">Excel</button><button class="btn pri" id="bp">PDF</button></div>
+<div class="act"><button class="btn lang" id="lang" aria-label="Language">EN</button><button class="btn" id="bx" aria-label="Excel" title="Excel"><svg class="bi" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 8h14M3 12.5h14M8 3v14" stroke="currentColor" stroke-width="1.6"/></svg><span class="bl">Excel</span></button><button class="btn pri" id="bp" aria-label="PDF" title="PDF"><svg class="bi" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8h7l3.2 3.2v11.2H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.8V6h3.2M7.5 10.5h5M7.5 13.5h5" stroke="currentColor" stroke-width="1.6"/></svg><span class="bl">PDF</span></button></div>
 </div></header>
 <div class="serr" id="serr" hidden><div class="wrap"><span data-t="Kayıt yapılamadı. Tarayıcının depolaması dolu ya da kapalı olabilir. Verileri kaybetmemek için hemen yedek alın.">Kayıt yapılamadı. Tarayıcının depolaması dolu ya da kapalı olabilir. Verileri kaybetmemek için hemen yedek alın.</span><button class="btn" id="serrb" data-t="Yedek al">Yedek al</button></div></div>
 <div class="bkb" id="bkb" hidden><div class="wrap"><span id="bkt"></span><button class="btn" id="bkn" data-t="Yedek al">Yedek al</button><button class="btn" id="bkl" data-t="Sonra hatırlat">Sonra hatırlat</button></div></div>
@@ -1321,10 +1328,14 @@ function applyLang(){document.documentElement.lang=LANG;
   for(const el of $$('[data-t]')){if(!el.dataset.src)el.dataset.src=el.dataset.t;el.textContent=T(el.dataset.src)}
   for(const el of $$('[data-th]')){if(!el.dataset.srch)el.dataset.srch=el.dataset.th;const v=T(el.dataset.srch);el.innerHTML=v}
   for(const el of $$('[data-tp]'))el.placeholder=T(el.dataset.tp);
+  for(const el of $$('[data-tl]'))el.setAttribute('aria-label',T(el.dataset.tl));
   $('#lang').textContent=LANG==='en'?'TR':'EN';$('#lang').title=LANG==='en'?'Türkçe':'English';
   renderKinds();$('#h1').textContent=S.info.vessel||T('Bunker report');}
 $('#lang').onclick=()=>{LANG=LANG==='en'?'tr':'en';DB.lang=LANG;save();applyLang();renderAll()};
-function renderAll(){renderShips();renderMeas();renderList();renderEd();renderReports();renderBunker();$('#listf').hidden=!S.tanks.some(t=>t.list)}
+/* The program's own sample tanks (ex) carry the sample word in the UI language.
+   Real tanks never have ex set (renaming or reloading a sample clears it), so their names are never changed. */
+function exNames(){const w=LANG==='en'?' (sample)':' (örnek)';for(const sh of DB.ships)for(const t of sh.tanks)if(t.ex)t.name=t.name.replace(/ \((örnek|sample)\)$/,w)}
+function renderAll(){exNames();renderShips();renderMeas();renderList();renderEd();renderReports();renderBunker();$('#listf').hidden=!S.tanks.some(t=>t.list)}
 function route(){const h=location.hash.slice(1),v=['tablolar','raporlar','bunker'].includes(h)?h:'olcum';for(const e of $$('.view'))e.hidden=e.id!=='v-'+v;for(const a of $$('.top nav a'))a.classList.toggle('on',a.dataset.v===v);if(v==='tablolar')requestAnimationFrame(draw)}
 addEventListener('hashchange',route);
 /* büyük ekranlarda sayfayı ekran genişliğine göre büyüt (1320 px tasarım genişliği) */
