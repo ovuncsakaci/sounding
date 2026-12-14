@@ -142,3 +142,23 @@ npm run build
 
   Sadece `cdn.jsdelivr.net` (kütüphane `lib/` içinde bulunamazsa yedek) ve
   `saltshell.dev` (alt satırdaki imza) çıkmalı.
+
+## 7. README görüntülerini yeniden almak
+
+Arayüz değiştiyse README'deki görüntüleri yenile. Önce build al, sonra:
+
+```
+npm run build
+python3 tools/readme_shots.py
+git status
+```
+
+- Betik `docs/` klasörünü geçici bir klasöre kopyalar, Firefox'u görünmez
+  modda ve boş bir profille açar, programı bir kullanıcı gibi kullanır ve
+  görüntüleri `assets/en/` ile `assets/tr/` içine yazar. Yaklaşık yarım dakika
+  sürer.
+- Senin tarayıcı kayıtlarına ve LibreOffice ayarlarına dokunmaz. Görüntülerde
+  sadece programın kendi örnekleri ve uydurma "SAMPLE FO 3S" tablosu olur.
+- Örnek PDF ve Excel dosyaları geçici klasörde kalır, betik bitince silinir.
+- Gerekenler: Firefox, LibreOffice (`soffice`) ve `pdftoppm` (poppler).
+- Bittikten sonra görüntülere bak, sonra `assets/` ile commit at.

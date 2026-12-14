@@ -43,7 +43,8 @@ docs/                      GitHub Pages'in sunduğu klasör, build üretir, elle
   .nojekyll                GitHub Pages'in dosyaları işlemeden sunması için
 README.md                  Depo açıklaması (İngilizce)
 README.tr.md               Depo açıklaması (Türkçe)
-assets/                    README ekran görüntüleri (yayına girmez)
+assets/en/, assets/tr/     README ekran görüntüleri (yayına girmez)
+tools/                     readme_shots.py görüntüleri docs/ üzerinden yeniden alır
 LICENSE                    MIT, Copyright (c) 2026 Övünç Şakacı (build buradan okur)
 THIRD-PARTY-NOTICES.txt    Kullanılan açık kaynak kütüphanelerin lisansları (build günceller)
 CLAUDE.md                  Asistan için proje haritası ve kurallar
