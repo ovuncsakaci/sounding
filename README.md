@@ -1,35 +1,36 @@
+English · [Türkçe](README.tr.md)
+
 # Sounding
 
-Gemide ROB ve bunker hesabını hızlı ve hatasız yapmak için hazırladığım bir araç.
-Kendi tank kalibrasyon tablolarınızı yüklüyorsunuz, ullage/sounding, sıcaklık ve
-yoğunluğu giriyorsunuz; GOV, VCF (ASTM 54B), GSV ve ağırlık hesaplanıyor.
+https://sounding.saltshell.dev
 
-İnternet olmayan yerlerde sayfadaki "İnternetsiz sürümü indir" bağlantısından tek
-dosyalık sürümü indirip bilgisayarda açabilirsiniz. Kurulum gerekmiyor.
+![Sounding main screen with sample tanks](assets/screenshot-en.png)
 
-## Neler yapıyor
+A tool I made to do ROB and bunker calculations on board quickly and without
+mistakes. You load your own tank calibration tables and enter ullage/sounding,
+temperature and density; GOV, VCF (ASTM 54B), GSV and weight are calculated.
 
-- Tablolar Excel, CSV, PDF ya da tablo fotoğrafından okunuyor
-- Tersane kalibrasyon kitapçıkları (even keel, trim ve heel düzeltme tabloları) taramadan tanınıyor
-- Trim ve list düzeltmesi, ara değerler için doğrusal interpolasyon
-- Yakıt türü ve sınıfına göre ROB dökümü
-- Bunker öncesi boş yer kontrolü, alınan miktar, BDN karşılaştırması
-- Excel çıktısı formüllü; program olmadan da Excel'den devam edilebiliyor
-- Birden fazla gemi, kayıtlı raporlar, Türkçe ve İngilizce
+Where there is no internet, use the "Download the offline version" link on the
+page to get a single-file version and open it on your computer. No installation
+needed.
 
-Veriler sadece kullandığınız tarayıcıda tutuluyor, hiçbir sunucuya gönderilmiyor.
-Bilgisayar değiştirirken "Yedek al" ile aldığınız dosyayı yeni bilgisayarda yükleyin.
+## What it does
 
-## English
+- Reads tables from Excel, CSV, PDF or a photo of the table
+- Recognizes shipyard calibration booklets (even keel, trim and heel correction tables) from scans
+- Trim and list correction, linear interpolation between table values
+- ROB breakdown by fuel type and grade
+- Free space check before bunker, quantity received, BDN comparison
+- Excel output keeps its formulas, so you can carry on in Excel without the program
+- Several ships, saved reports, Turkish and English
 
-Browser-based tank sounding and bunker calculation tool. Load your own calibration
-tables, enter ullage/sounding, temperature and density, and get GOV, VCF 54B, GSV
-and weight. Works offline as a single HTML file. Data never leaves your browser.
+Data is kept only in the browser you use and is never sent to a server.
+When you change computers, load the file you saved with "Back up" on the new one.
 
-## Lisans
+## License
 
-MIT, bkz. LICENSE. Kullanılan açık kaynak kütüphaneler ve lisansları
-THIRD-PARTY-NOTICES.txt dosyasında: SheetJS (xlsx-js-style), pdfmake, PDF.js,
-Tesseract.js, Inter ve Space Grotesk yazı tipleri.
+MIT, see LICENSE. The open source libraries used and their licenses are listed
+in THIRD-PARTY-NOTICES.txt: SheetJS (xlsx-js-style), pdfmake, PDF.js,
+Tesseract.js, and the Inter and Space Grotesk fonts.
 
 Övünç Şakacı · https://saltshell.dev
