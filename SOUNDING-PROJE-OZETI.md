@@ -41,7 +41,9 @@ docs/                      GitHub Pages'in sunduğu klasör, build üretir, elle
   LICENSE, THIRD-PARTY-NOTICES.txt
   CNAME                    Alan adı: sounding.saltshell.dev
   .nojekyll                GitHub Pages'in dosyaları işlemeden sunması için
-README.md                  Depo açıklaması (Türkçe ve İngilizce)
+README.md                  Depo açıklaması (İngilizce)
+README.tr.md               Depo açıklaması (Türkçe)
+assets/                    README ekran görüntüleri (yayına girmez)
 LICENSE                    MIT, Copyright (c) 2026 Övünç Şakacı (build buradan okur)
 THIRD-PARTY-NOTICES.txt    Kullanılan açık kaynak kütüphanelerin lisansları (build günceller)
 CLAUDE.md                  Asistan için proje haritası ve kurallar
