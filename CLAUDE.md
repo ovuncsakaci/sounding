@@ -82,3 +82,5 @@ The build is reproducible: the same source gives byte-identical `docs/`.
 - Use `esc(t.mtype)` in the templates. Today it is safe only because
   `norm()` forces it to `ULLAGE` or `SOUNDING`.
 - On narrow screens the tabs wrap to a second line. Fix the tab bar layout.
+- In the English UI, sample tank names should end in "(sample)" instead of
+  "(örnek)". Then retake assets/screenshot-en.png.
