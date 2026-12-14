@@ -69,3 +69,14 @@ The build is reproducible: the same source gives byte-identical `docs/`.
 - In Turkish, start with a capital letter after a colon:
   "Uygun: Tüm tanklar %85'in altında kalıyor."
 - Write "overflow", never "taşma".
+
+## To do
+
+- Upgrade PDF.js (pdfjs-dist) from 3.11.174 to 4.x to fix GHSA-wgrm-67xf-hhpq.
+  Needs testing: PDF table reading, scanned PDF OCR and the offline file.
+  Update the version in all three places (see Rules).
+- Add SRI (`integrity` hashes) to the cdn.jsdelivr.net fallback in
+  `loadLib` and `libText`, so a changed CDN file is refused.
+- Use `esc(t.mtype)` in the templates. Today it is safe only because
+  `norm()` forces it to `ULLAGE` or `SOUNDING`.
+- On narrow screens the tabs wrap to a second line. Fix the tab bar layout.
