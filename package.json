@@ -1,0 +1,17 @@
+{
+  "name": "sounding",
+  "private": true,
+  "description": "Tank sounding ve bunker hesabı",
+  "license": "MIT",
+  "scripts": { "build": "python3 build/build.py" },
+  "dependencies": {
+    "@fontsource/inter": "5.0.18",
+    "@fontsource/space-grotesk": "5.0.18",
+    "@tesseract.js-data/eng": "1.0.0",
+    "pdfjs-dist": "3.11.174",
+    "pdfmake": "0.2.7",
+    "tesseract.js": "5.1.1",
+    "tesseract.js-core": "5.1.1",
+    "xlsx-js-style": "1.2.0"
+  }
+}
