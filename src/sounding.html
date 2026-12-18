@@ -14,6 +14,11 @@ h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;lette
 .scroll{overflow-x:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 input,textarea,select{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+/* iOS only: native date/time controls ignore width, so draw them as plain boxes */
+@supports (-webkit-touch-callout:none){
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-height:calc(1.55em + 20px)}
+input::-webkit-date-and-time-value{text-align:left}
+}
 input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -34,15 +39,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 @media(max-width:420px){.top nav{gap:2px}.top nav a{padding:0 4px;font-size:14px}}
 /* Excel and PDF show an icon instead of text on the narrowest screens */
 .top .btn .bi{display:none;vertical-align:middle}
-@media(max-width:380px){.top .btn .bi{display:inline-block}.top .btn .bl{display:none}.top .act .btn{min-width:44px;padding:0!important}.top .shipsel{max-width:96px}}
+@media(max-width:380px){.top .btn .bi{display:inline-block}.top .btn .bl{display:none}.top .act .btn{min-width:44px;padding:0!important}.top .shipsel{flex-basis:96px}}
 @media(max-width:340px){.top nav a{font-size:13px}}
 .top nav a.on{background:#0f3a4b;color:#fff}
 .top .act{display:flex;gap:8px}
 .top .btn{background:transparent;color:#fff;border-color:#2b5d70}
 .top .btn.pri{background:var(--acc);border-color:var(--acc)}
 .top .btn.lang{padding:0 12px;min-width:44px}
-.shipsel{width:auto;max-width:220px;background:#0f3a4b;color:#fff;border-color:#2b5d70;font-weight:600;padding:8px 10px}
-@media(max-width:640px){.shipsel{max-width:112px;padding:8px 6px;font-size:15px}.top .act{gap:6px}.top .act .btn{padding:0 10px!important}.top .btn.lang{min-width:40px}}
+.shipsel{width:auto;max-width:220px;background:#0f3a4b;color:#fff;border-color:#2b5d70;font-weight:600;padding:8px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:640px){.shipsel{flex:1 1 112px;padding:8px 6px;font-size:15px}.top .act{gap:6px}.top .act .btn{padding:0 10px!important}.top .btn.lang{min-width:40px}}
 .serr{background:#ffc7ce;color:#9c0006;border-bottom:1px solid #f19aa8}.serr .wrap{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding-block:8px;font-size:15px;font-weight:600}.serr span{flex:1;min-width:220px}.serr .btn{min-height:38px;padding:0 14px;background:#fff;border-color:#f19aa8;color:#9c0006}
 .bkb{background:#fff3c4;color:#4a3b00;border-bottom:1px solid #e8d48a}
 .bkb .wrap{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding-block:8px;font-size:15px}
