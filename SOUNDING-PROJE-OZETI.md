@@ -10,6 +10,7 @@ Gemide tank sounding/ullage ölçümünden ROB ve bunker hesabı yapan, tarayıc
 
 - Kullanıcı kendi tank kalibrasyon tablolarını yükler. Program tablolara göre şekillenir.
 - Tablolar Excel, CSV, PDF ya da tablo fotoğrafından okunur. Taranmış belgeler tarayıcı içinde, internetsiz OCR ile okunur.
+- Bir PDF bir tanktır: Bütün sayfalar tek tabloda birleşir, tank adını dosyadan alır.
 - Tersane kalibrasyon kitapçıkları (even keel hacim tablosu, trim ve heel düzeltme tabloları) tanınır. Trim sütunları ve list tablosu kendiliğinden kurulur. Gerçek bir gemiye ait 5 taranmış tabloyla test edildi, referans Excel'le 0,2 m³ içinde örtüşüyor.
 - Hesap: GOV tablodan trim ve list düzeltmesiyle doğrusal ara değerle bulunur. VCF ASTM 54B'ye göre, GSV = GOV × VCF, WCF = yoğunluk − 0,0011, ağırlık = GSV × WCF.
 - Yakıt türü ve ISO 8217 sınıfı tank bazında seçilir. ROB, FUEL OILS / GAS OILS toplamları ve türe göre döküm olarak gösterilir. Overflow tankları ayrı gösterilir.

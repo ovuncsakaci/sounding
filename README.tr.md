@@ -25,11 +25,31 @@ GSV ve ağırlık. Overflow tankları ayrı gösteriliyor.
 ## Tank tablolarını yüklemek
 
 Excel, CSV, PDF ve fotoğraf okunuyor; taranmış tersane kitapçıkları da trim ve
-heel düzeltme tablolarıyla birlikte tanınıyor. Tablo eklenmeden önce kontrol
+heel düzeltme tablolarıyla birlikte tanınıyor.
+
+Her tank için ayrı bir PDF kullanın. PDF'in bütün sayfaları tek tabloda
+birleştiriliyor ve tank adını dosyadan alıyor. Bu yüzden dosyaya tankın adını
+verin, örneğin `FO 3S.pdf`. Bir PDF'te birkaç tank varsa önce ayırın. Tablo eklenmeden önce kontrol
 sonucuyla birlikte gösteriliyor, gerekirse adı, grubu ve birimi
 düzeltebiliyorsunuz.
 
 ![Örnek bir PDF tablonun kontrol ekranı](assets/tr/import.png)
+
+Taramadan okunan bir değer, sırası bozulmadan tek rakamla yanlış olabilir. Hacim
+adımı çevresindeki satırlara uymayan satırlar turuncu işaretleniyor: Kağıt
+tabloyla karşılaştırın.
+
+Uzun bir taramayı okumak zaman alıyor. Çubuk bütün dosyanın ilerlemesini
+gösteriyor, İptal düğmesi hiçbir şey eklemeden okumayı durduruyor.
+
+![15 sayfanın 6.'sı okunurken ilerleme çubuğu](assets/tr/import-progress.png)
+
+Uydurma değerlerle hazırlanmış 15 sayfalık tek tanklık tarama, bu kuraldan önce
+ve şimdi:
+
+![Önce: Tek tank, adını sayfa başlıklarından alan birkaç tanka bölünüyordu](assets/tr/import-before.png)
+
+![Şimdi: Adını dosyadan alan tek tank](assets/tr/import-after.png)
 
 ## Bunker
 

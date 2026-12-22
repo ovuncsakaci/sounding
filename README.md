@@ -25,10 +25,29 @@ and weight for every tank. Overflow tanks are shown separately.
 ## Loading tank tables
 
 Excel, CSV, PDF and photos are read, and so are scanned shipyard calibration
-booklets with their trim and heel correction tables. Before a table is added you
+booklets with their trim and heel correction tables.
+
+Use one PDF per tank. All pages of a PDF are merged into one table and the tank
+takes the name of the file, so name the file after the tank, for example
+`FO 3S.pdf`. If a PDF holds several tanks, split it first. Before a table is added you
 see it with its checks and can correct the name, group and unit.
 
 ![Review screen for a sample PDF table](assets/en/import.png)
+
+Values read from a scan can be wrong by one digit and still be in order. Rows
+whose volume step does not fit the rows around them are marked in orange.
+Compare them with the paper table.
+
+A long scan takes a while to read. The bar shows the progress of the whole file
+and Cancel stops it without adding anything.
+
+![Progress bar while page 6 of 15 is read](assets/en/import-progress.png)
+
+The same made-up 15-page scan of one tank, before this rule and now:
+
+![Before: one tank split into several, named from page headers](assets/en/import-before.png)
+
+![Now: one tank named from the file](assets/en/import-after.png)
 
 ## Bunker
 

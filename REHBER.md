@@ -162,3 +162,6 @@ git status
 - Örnek PDF ve Excel dosyaları geçici klasörde kalır, betik bitince silinir.
 - Gerekenler: Firefox, LibreOffice (`soffice`) ve `pdftoppm` (poppler).
 - Bittikten sonra görüntülere bak, sonra `assets/` ile commit at.
+- PDF yüklemenin önce/sonra görüntülerini `python3 tools/import_shots.py` çeker.
+  15 sayfalık uydurma bir tarama üretir, eski sürümü git'ten alır. Gerçek tablo
+  kullanmaz. Yaklaşık bir dakika sürer.
