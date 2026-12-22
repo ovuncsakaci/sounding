@@ -64,6 +64,7 @@ The build is reproducible: the same source gives byte-identical `docs/`.
 - Data lives in the browser (IndexedDB) and is tied to the site address. Do
   not change the address.
 - Commit messages are in English. The owner commits and pushes.
+- No Co-Authored-By or Claude-Session lines in commit messages.
 
 ## Writing rules (README, UI text, docs, commit messages)
 
